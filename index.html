@@ -1,0 +1,4039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediLedger – Pharmacy Billing & Stock Management Software. Fast GST billing, real-time inventory tracking, expiry alerts, and business analytics." />
+  <title>MediLedger — Pharmacy Billing &amp; Stock Management Software</title>
+
+  <!-- Google Fonts: Bricolage Grotesque (headings) & DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. Design Tokens & Automatic Dark Mode
+       ========================================================================== */
+    :root {
+      --bg: #F6F9F7;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #ECF3EF;
+      --bg-muted: #E3EDE7;
+      --text: #0E1F18;
+      --text-secondary: #3E564B;
+      --text-muted: #5C7469;
+      --brand: #0B6E4F;
+      --brand-hover: #08563D;
+      --brand-accent: #10946A;
+      --brand-soft: #E2F4EC;
+      --brand-ink-on: #FFFFFF;
+      --border: #D7E4DD;
+      --border-strong: #BDD1C6;
+
+      --success: #047857;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+      --warning: #B45309;
+      --warning-soft: #FFFBEB;
+      --warning-border: #FDE68A;
+      --danger: #B91C1C;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+
+      --shadow-xs: 0 1px 2px rgba(10, 31, 22, 0.05);
+      --shadow-sm: 0 4px 12px rgba(10, 31, 22, 0.05), 0 1px 3px rgba(10, 31, 22, 0.04);
+      --shadow-md: 0 12px 32px rgba(10, 31, 22, 0.08), 0 2px 6px rgba(10, 31, 22, 0.04);
+      --shadow-lg: 0 24px 56px rgba(10, 31, 22, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 26px;
+      --radius-pill: 999px;
+
+      --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --nav-height: 74px;
+      --container-max: 1220px;
+      --transition: 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #08110D;
+        --bg-elevated: #0F1D17;
+        --bg-subtle: #152720;
+        --bg-muted: #1B3229;
+        --text: #ECF5F0;
+        --text-secondary: #B9CEC4;
+        --text-muted: #8AA498;
+        --brand: #10B981;
+        --brand-hover: #34D399;
+        --brand-accent: #059669;
+        --brand-soft: rgba(16, 185, 129, 0.14);
+        --brand-ink-on: #042419;
+        --border: #1E352B;
+        --border-strong: #2B4A3D;
+
+        --success: #34D399;
+        --success-soft: rgba(16, 185, 129, 0.14);
+        --success-border: rgba(52, 211, 153, 0.35);
+        --warning: #FBBF24;
+        --warning-soft: rgba(245, 158, 11, 0.14);
+        --warning-border: rgba(251, 191, 36, 0.35);
+        --danger: #F87171;
+        --danger-soft: rgba(239, 68, 68, 0.15);
+        --danger-border: rgba(248, 113, 113, 0.35);
+
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+        --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.56);
+      }
+    }
+
+    /* ==========================================================================
+       2. Reset & Base Typography
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-height) + 18px);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-heading);
+      margin: 0;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Accessible Focus Ring */
+    :focus-visible {
+      outline: 3px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      z-index: 2000;
+      background: var(--brand);
+      color: var(--brand-ink-on);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .skip-link:focus {
+      top: 14px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================================
+       3. Layout Utilities & Reusable Components
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    .section {
+      padding-block: 76px;
+    }
+
+    .section-alt {
+      background: var(--bg-subtle);
+      border-block: 1px solid var(--border);
+    }
+
+    .section-header {
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .section-header.centered {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: background-color var(--transition), transform var(--transition), box-shadow var(--transition), border-color var(--transition), color var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink-on);
+      box-shadow: 0 4px 14px rgba(11, 110, 79, 0.24);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-hover);
+      box-shadow: 0 6px 20px rgba(11, 110, 79, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: var(--brand);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .badge-healthy {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+
+    .badge-expiring {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .badge-low {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    /* Form Controls */
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+      background: var(--bg-elevated);
+    }
+
+    .input-with-icon {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-with-icon svg {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input-with-icon .input {
+      padding-left: 40px;
+    }
+
+    /* ==========================================================================
+       4. Sticky Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: var(--bg-elevated);
+      background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.3rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-accent) 100%);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(11, 110, 79, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-subtle);
+      color: var(--brand);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: var(--nav-height) 0 auto 0;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      padding: 16px 20px 24px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mobile-drawer a:hover {
+      background: var(--bg-subtle);
+      color: var(--brand);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-actions .btn-demo-nav {
+        display: none;
+      }
+    }
+
+    /* ==========================================================================
+       5. Hero Section & Dashboard Preview
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding-block: 64px 80px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 10%, var(--brand-soft) 0%, transparent 45%),
+        radial-gradient(circle at 88% 20%, color-mix(in srgb, var(--brand-accent) 12%, transparent) 0%, transparent 40%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 4.6vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.07;
+      margin-bottom: 20px;
+    }
+
+    .hero-title span {
+      color: var(--brand);
+    }
+
+    .hero-desc {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 28px;
+      line-height: 1.65;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-stat {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero-stat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-stat span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Preview Mockup */
+    .hero-preview {
+      border-radius: var(--radius-xl);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .preview-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .window-dots span:first-child { background: #F87171; }
+    .window-dots span:nth-child(2) { background: #FBBF24; }
+    .window-dots span:nth-child(3) { background: #34D399; }
+
+    .preview-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    .preview-live-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .preview-body {
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .preview-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .preview-kpi {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .preview-kpi-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .preview-kpi-val {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .preview-queue {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .preview-queue-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+    }
+
+    .preview-row small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-block: 44px 56px;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .preview-kpis {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       6. Interactive Billing Counter
+       ========================================================================== */
+    .billing-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 24px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .medicine-catalog {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+      max-height: 490px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .med-tile {
+      text-align: left;
+      width: 100%;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+    }
+
+    .med-tile:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--brand);
+      background: var(--bg-elevated);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .med-tile:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .med-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .med-tile-name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .med-tile-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .med-tile-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .med-price {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--brand);
+    }
+
+    .med-add-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Invoice / Cart Panel */
+    .invoice-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .invoice-no {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .customer-row {
+      display: grid;
+      grid-template-columns: 1fr 140px;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .bill-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 170px;
+      max-height: 290px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding-right: 2px;
+    }
+
+    .bill-empty {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 32px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .bill-item {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .bill-item-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .bill-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .qty-stepper button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      color: var(--text);
+    }
+
+    .qty-stepper button:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      color: var(--brand);
+    }
+
+    .qty-stepper span {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .bill-item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bill-line-total {
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-width: 68px;
+      text-align: right;
+    }
+
+    .remove-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .remove-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .bill-summary {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .summary-row.total {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .bill-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .billing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .medicine-catalog {
+        grid-template-columns: 1fr;
+      }
+      .customer-row {
+        grid-template-columns: 1fr;
+      }
+      .bill-item {
+        grid-template-columns: 1fr auto;
+      }
+      .bill-item-right {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==========================================================================
+       7. Stock Management Table
+       ========================================================================== */
+    .stock-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stock-search {
+      flex: 1 1 260px;
+      max-width: 380px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .filter-pill.active {
+      background: var(--brand);
+      color: var(--brand-ink-on);
+      border-color: var(--brand);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      text-align: left;
+    }
+
+    thead th {
+      padding: 14px 16px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: color-mix(in srgb, var(--bg-subtle) 55%, transparent);
+    }
+
+    .med-cell-name {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .med-cell-salt {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .mono {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       8. Features Grid
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+    }
+
+    .feature-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       9. Business Analytics Section
+       ========================================================================== */
+    .analytics-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-foot {
+      font-size: 0.8rem;
+      color: var(--brand);
+      font-weight: 600;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .chart-box {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-bars {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      height: 230px;
+      padding: 24px 8px 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      justify-content: flex-end;
+      position: relative;
+    }
+
+    .bar-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .bar-track {
+      width: 100%;
+      max-width: 42px;
+      height: 160px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      border-radius: 10px 10px 4px 4px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, var(--brand-accent) 0%, var(--brand) 100%);
+      border-radius: 10px 10px 4px 4px;
+      transition: height 400ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity var(--transition);
+      min-height: 8px;
+    }
+
+    .bar-col.today .bar-fill {
+      background: linear-gradient(180deg, #14B8A6 0%, var(--brand) 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.35);
+    }
+
+    .bar-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .bar-col.today .bar-label {
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .tx-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tx-table-wrap {
+      margin-top: 8px;
+      flex: 1;
+    }
+
+    .tx-table-wrap table {
+      min-width: 480px;
+    }
+
+    @media (max-width: 1024px) {
+      .analytics-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .analytics-kpis {
+        grid-template-columns: 1fr;
+      }
+      .chart-bars {
+        gap: 6px;
+      }
+      .bar-val {
+        font-size: 0.65rem;
+      }
+    }
+
+    /* ==========================================================================
+       10. Pricing Section
+       ========================================================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .pricing-card {
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--brand);
+      box-shadow: var(--shadow-md);
+    }
+
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 22px;
+      background: var(--brand);
+      color: var(--brand-ink-on);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.02em;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .plan-price span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .plan-features li svg {
+      color: var(--brand);
+    }
+
+    @media (max-width: 920px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin-inline: auto;
+      }
+    }
+
+    /* ==========================================================================
+       11. Contact & Demo Form
+       ========================================================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 20px;
+    }
+
+    .contact-highlights {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .contact-highlight {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .contact-highlight-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .demo-notice {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--warning-soft);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .contact-form-card {
+      padding: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .plan-chip-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .plan-chip-banner.visible {
+      display: flex;
+    }
+
+    .form-thankyou {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .form-thankyou.visible {
+      display: block;
+    }
+
+    .thankyou-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--success-soft);
+      color: var(--success);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       12. Footer
+       ========================================================================== */
+    .site-footer {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      padding-block: 56px 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-desc {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 310px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul {
+      display: grid;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-col a:hover,
+    .footer-link-btn:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+
+    .footer-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+    }
+
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       13. Toast & Legal Modal
+       ========================================================================== */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 2500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: calc(100vw - 40px);
+    }
+
+    .toast {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+      min-width: 280px;
+      max-width: 380px;
+      animation: toastIn 220ms ease-out;
+    }
+
+    .toast.success {
+      border-left: 4px solid var(--brand);
+    }
+
+    .toast.warning {
+      border-left: 4px solid var(--warning);
+    }
+
+    .toast-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .toast-msg {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(8, 17, 13, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 580px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .modal-body {
+      display: grid;
+      gap: 12px;
+      font-size: 0.93rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       14. Auth Modal, User Pill & Password Controls
+       ========================================================================== */
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px 5px 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+
+    .user-pill:hover {
+      border-color: var(--brand);
+      background: var(--bg-subtle);
+    }
+
+    .user-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: var(--brand-ink-on);
+      font-family: var(--font-heading);
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .user-role-tag {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: background-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .auth-tab.active {
+      background: var(--bg-elevated);
+      color: var(--brand);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .input {
+      padding-right: 64px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .password-toggle:hover {
+      color: var(--brand);
+      background: var(--bg-subtle);
+    }
+
+    .quick-demo-box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .quick-demo-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .quick-demo-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .auth-error-banner {
+      display: none;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .auth-error-banner.visible {
+      display: block;
+    }
+
+    .auth-profile-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: grid;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .user-pill .user-role-tag {
+        display: none;
+      }
+      .quick-demo-btns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ========================================================================
+       Sticky Navigation Bar
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="MediLedger Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+          </svg>
+        </span>
+        <span>MediLedger</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#stock-management">Stock Management</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="navLoginBtn" class="btn btn-secondary btn-sm">Login</button>
+        <button type="button" id="navUserPill" class="user-pill" style="display:none;" aria-haspopup="dialog" aria-label="Open active account session">
+          <span class="user-avatar" id="navUserAvatar">MN</span>
+          <span id="navUserName">Account</span>
+          <span class="user-role-tag" id="navUserRole">Owner</span>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm btn-demo-nav">Book a Demo</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="#home" class="mobile-nav-link">Home</a>
+    <a href="#live-billing" class="mobile-nav-link">Live Billing Demo</a>
+    <a href="#stock-management" class="mobile-nav-link">Stock Management</a>
+    <a href="#features" class="mobile-nav-link">Features</a>
+    <a href="#analytics" class="mobile-nav-link">Business Analytics</a>
+    <a href="#pricing" class="mobile-nav-link">Pricing</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <button type="button" id="mobileLoginBtn" class="btn btn-secondary mobile-nav-link" style="margin-top:6px;">Login / Demo Account</button>
+    <a href="#contact" class="btn btn-primary mobile-nav-link" style="margin-top:4px;">Book a Demo</a>
+  </nav>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            Built for Indian Retail &amp; Hospital Pharmacies
+          </div>
+          <h1 class="hero-title">Every Bill. Every Strip. <span>In Control.</span></h1>
+          <p class="hero-desc">
+            Manage your pharmacy smarter with fast billing, real-time inventory tracking, expiry alerts and powerful business reports.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#live-billing" class="btn btn-primary">
+              Explore Live Dashboard
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Book a Free Demo</a>
+          </div>
+
+          <div class="hero-stats" role="list" aria-label="Key platform highlights">
+            <div class="hero-stat" role="listitem">
+              <span class="hero-stat-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </span>
+              <div>
+                <strong>10-second billing</strong>
+                <span>Rapid strip lookup &amp; cart</span>
+              </div>
+            </div>
+            <div class="hero-stat" role="listitem">
+              <span class="hero-stat-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Zero expired medicines sold</strong>
+                <span>90-day batch warning alerts</span>
+              </div>
+            </div>
+            <div class="hero-stat" role="listitem">
+              <span class="hero-stat-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+              </span>
+              <div>
+                <strong>GST-ready invoices</strong>
+                <span>Auto 12% tax breakdown</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Professional Software Dashboard Preview (Live Synced with Demo State) -->
+        <aside class="hero-preview" aria-label="MediLedger live dashboard preview">
+          <div class="preview-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span id="heroPreviewOperator">MediLedger POS • Counter #1</span>
+            <span class="preview-live-pill">Interactive Demo</span>
+          </div>
+
+          <div class="preview-body">
+            <div class="preview-kpis">
+              <div class="preview-kpi">
+                <div class="preview-kpi-label">Today's Revenue</div>
+                <div class="preview-kpi-val mono" id="heroPreviewRevenue">₹0</div>
+              </div>
+              <div class="preview-kpi">
+                <div class="preview-kpi-label">Next Invoice</div>
+                <div class="preview-kpi-val mono" id="heroPreviewInvoice">INV-2026-1042</div>
+              </div>
+              <div class="preview-kpi">
+                <div class="preview-kpi-label">Stock Alerts</div>
+                <div class="preview-kpi-val mono" id="heroPreviewAlerts">0 SKUs</div>
+              </div>
+            </div>
+
+            <div class="preview-queue">
+              <div class="preview-queue-head">
+                <span>Live Batch &amp; Expiry Watchlist</span>
+                <a href="#stock-management" style="color:var(--brand);">View Inventory &rarr;</a>
+              </div>
+              <div id="heroWatchlist"></div>
+            </div>
+
+            <div class="preview-footer">
+              <span>Auto-syncs with Billing Counter below</span>
+              <a href="#live-billing" class="btn btn-primary btn-sm">Try Billing Now</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Interactive Billing Counter
+         ====================================================================== -->
+    <section id="live-billing" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Live POS Demonstration</div>
+          <h2 class="section-title">Interactive Billing Counter</h2>
+          <p class="section-subtitle">
+            Search medicines, click to add strips to the invoice, adjust quantities, and generate a GST-ready bill. Inventory counts and analytics update instantaneously.
+          </p>
+        </div>
+
+        <div class="billing-grid">
+          <!-- Left: Medicine Search & Quick-Add Catalog -->
+          <div class="card panel">
+            <div class="panel-head">
+              <h3 class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                Medicine Catalog
+              </h3>
+              <span style="font-size:0.84rem; color:var(--text-muted);" id="catalogCountLabel">10 items</span>
+            </div>
+
+            <div class="input-with-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <label for="billingSearch" class="sr-only">Search medicines by name</label>
+              <input type="search" id="billingSearch" class="input" placeholder="Search medicines by name (e.g., Dolo, Augmentin, Pan-D)..." autocomplete="off" />
+            </div>
+
+            <div class="medicine-catalog" id="billingCatalog" aria-live="polite"></div>
+          </div>
+
+          <!-- Right: Current Bill / Invoice Builder -->
+          <div class="card panel">
+            <div class="panel-head">
+              <h3 class="panel-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>
+                  <path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/>
+                </svg>
+                Current Customer Bill
+              </h3>
+              <span class="badge badge-healthy">12% GST Auto</span>
+            </div>
+
+            <div class="invoice-meta">
+              <div>Invoice No: <span class="invoice-no mono" id="currentInvoiceNo">INV-2026-1042</span></div>
+              <div style="color:var(--text-muted);" id="invoiceDateDisplay">Counter #1</div>
+            </div>
+
+            <div class="customer-row">
+              <div>
+                <label for="customerNameInput" class="sr-only">Patient or Customer Name</label>
+                <input type="text" id="customerNameInput" class="input" placeholder="Walk-in Customer (optional)" />
+              </div>
+              <div>
+                <label for="paymentModeSelect" class="sr-only">Payment Mode</label>
+                <select id="paymentModeSelect" class="select">
+                  <option value="UPI">UPI</option>
+                  <option value="Cash">Cash</option>
+                  <option value="Card">Card</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bill-items" id="billItemsContainer" aria-live="polite"></div>
+
+            <div class="bill-summary">
+              <div class="summary-row">
+                <span>Subtotal (<span id="billItemCount">0</span> strips)</span>
+                <span class="mono" id="billSubtotal">₹0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>GST (12%)</span>
+                <span class="mono" id="billGst">₹0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Payable Amount</span>
+                <span class="mono" id="billTotal">₹0.00</span>
+              </div>
+            </div>
+
+            <div class="bill-actions">
+              <button type="button" id="clearBillBtn" class="btn btn-secondary" disabled>Clear</button>
+              <button type="button" id="generateBillBtn" class="btn btn-primary" disabled>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Generate Bill
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Stock Management Dashboard
+         ====================================================================== -->
+    <section id="stock-management" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Real-Time Inventory</div>
+          <h2 class="section-title">Stock Management Dashboard</h2>
+          <p class="section-subtitle">
+            Monitor batch numbers, expiry dates, purchase vs. selling margins, and live quantities. Every bill generated above automatically deducts stock here; click <strong>Restock +50</strong> to replenish any batch.
+          </p>
+        </div>
+
+        <div class="stock-toolbar">
+          <div class="input-with-icon stock-search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <label for="stockSearch" class="sr-only">Search inventory medicines</label>
+            <input type="search" id="stockSearch" class="input" placeholder="Search medicine or batch..." autocomplete="off" />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter medicines by stock status">
+            <button type="button" class="filter-pill active" data-filter="all">All (<span id="countAll">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="healthy">Healthy (<span id="countHealthy">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="expiring">Expiring Soon (<span id="countExpiring">0</span>)</button>
+            <button type="button" class="filter-pill" data-filter="low">Low Stock (<span id="countLow">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicine Name</th>
+                <th>Batch Number</th>
+                <th>Expiry Date</th>
+                <th>Available Quantity</th>
+                <th>Purchase Price</th>
+                <th>Selling Price</th>
+                <th>Stock Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="stockTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Features Section
+         ====================================================================== -->
+    <section id="features" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="eyebrow">Core Capabilities</div>
+          <h2 class="section-title">Designed for Speed at the Counter, Clarity in the Back Office</h2>
+          <p class="section-subtitle">
+            Every workflow inside MediLedger eliminates manual register checks and billing errors.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card card-hover feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <h3>Smart Billing</h3>
+            <p>Fast billing with automatic GST calculations, instant strip search, and stock-safe quantity checks.</p>
+          </article>
+
+          <article class="card card-hover feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3>Inventory Management</h3>
+            <p>Monitor every medicine and quantity across batches with one-click restock actions and instant status updates.</p>
+          </article>
+
+          <article class="card card-hover feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M12 14v2"/><path d="M12 19h.01"/>
+              </svg>
+            </div>
+            <h3>Expiry Alerts</h3>
+            <p>Identify medicines approaching expiry within 90 days so you can return or clear batches before losses occur.</p>
+          </article>
+
+          <article class="card card-hover feature-card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </div>
+            <h3>Business Reports</h3>
+            <p>Monitor daily sales, revenue, GST collections, and stock movement with clear visual analytics.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Business Analytics Dashboard
+         ====================================================================== -->
+    <section id="analytics" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Live Insights</div>
+          <h2 class="section-title">Business Analytics</h2>
+          <p class="section-subtitle">
+            Track pharmacy performance in real time. Sample baseline metrics below update dynamically whenever you generate a bill or restock medicines in this demo.
+          </p>
+        </div>
+
+        <div class="analytics-kpis">
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span>Today's Sales</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/>
+              </svg>
+            </div>
+            <div class="kpi-value mono" id="kpiTodaySales">₹0</div>
+            <div class="kpi-foot" id="kpiTodayBills">0 invoices today</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span>Total Revenue (7 Days)</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+              </svg>
+            </div>
+            <div class="kpi-value mono" id="kpiTotalRevenue">₹0</div>
+            <div class="kpi-foot">Includes 12% GST billed</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span>Total Medicines</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
+              </svg>
+            </div>
+            <div class="kpi-value mono" id="kpiTotalMedicines">0</div>
+            <div class="kpi-foot" id="kpiTotalStrips">0 strips in stock</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span>Low Stock Products</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </div>
+            <div class="kpi-value mono" id="kpiLowStock">0</div>
+            <div class="kpi-foot" style="color:var(--danger);" id="kpiExpiringNote">0 expiring within 90 days</div>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <!-- Daily Sales Chart -->
+          <div class="card chart-box">
+            <div class="panel-head" style="margin-bottom:6px;">
+              <div>
+                <h3 class="panel-title">Daily Sales Chart</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Last 7 days revenue in ₹ (Today updates live)</p>
+              </div>
+              <span class="badge badge-healthy">Weekly View</span>
+            </div>
+
+            <div class="chart-bars" id="dailySalesChart" role="img" aria-label="7-day daily sales bar chart"></div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem; color:var(--text-muted);">
+              <span>Sample baseline + live demo bills</span>
+              <strong style="color:var(--text);" id="chartPeakLabel">Peak: ₹0</strong>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card tx-panel">
+            <div class="panel-head" style="margin-bottom:10px;">
+              <div>
+                <h3 class="panel-title">Recent Transactions</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">Latest GST invoices issued at Counter #1</p>
+              </div>
+            </div>
+            <div class="table-scroll tx-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Mode</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTransactionsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Pricing Section
+         ====================================================================== -->
+    <section id="pricing" class="section section-alt">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="eyebrow">Transparent Plans</div>
+          <h2 class="section-title">Simple Pricing That Scales With Your Pharmacy</h2>
+          <p class="section-subtitle">
+            Start with a single counter or manage multi-branch pharmacy chains without hidden setup charges.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Starter -->
+          <article class="card card-hover pricing-card">
+            <h3 class="plan-name">Starter</h3>
+            <p class="plan-desc">For independent neighbourhood medical stores.</p>
+            <div class="plan-price">₹499 <span>/month</span></div>
+            <ul class="plan-features">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Basic billing
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Stock management
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Expiry alerts
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Single user
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary select-plan-btn" data-plan="Starter (₹499/month)">Get Started</button>
+          </article>
+
+          <!-- Professional -->
+          <article class="card card-hover pricing-card featured">
+            <span class="popular-tag">Most Popular</span>
+            <h3 class="plan-name">Professional</h3>
+            <p class="plan-desc">For busy retail pharmacies with multiple counters.</p>
+            <div class="plan-price">₹999 <span>/month</span></div>
+            <ul class="plan-features">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Everything in Starter
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Advanced reports
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Multiple users
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                GST reports
+              </li>
+            </ul>
+            <button type="button" class="btn btn-primary select-plan-btn" data-plan="Professional (₹999/month)">Get Started</button>
+          </article>
+
+          <!-- Enterprise -->
+          <article class="card card-hover pricing-card">
+            <h3 class="plan-name">Enterprise</h3>
+            <p class="plan-desc">For multi-branch pharmacy chains and hospital dispensaries.</p>
+            <div class="plan-price">₹1,999 <span>/month</span></div>
+            <ul class="plan-features">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Everything in Professional
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Multiple pharmacy branches
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Advanced analytics
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Priority support
+              </li>
+            </ul>
+            <button type="button" class="btn btn-secondary select-plan-btn" data-plan="Enterprise (₹1,999/month)">Get Started</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Contact & Demo Form Section
+         ====================================================================== -->
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div>
+            <div class="eyebrow">Book a Personalized Walkthrough</div>
+            <h2 class="section-title">Ready to Take Control of Every Strip?</h2>
+            <p class="section-subtitle">
+              Request a guided MediLedger walkthrough tailored to your pharmacy size, billing volume, and GST filing workflow.
+            </p>
+          </div>
+
+          <div class="contact-highlights">
+            <div class="contact-highlight">
+              <span class="contact-highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <div>
+                <strong>15-Minute Live Setup Demo</strong>
+                <p style="font-size:0.86rem; color:var(--text-muted);">See CSV stock import, barcode billing, and expiry tracking.</p>
+              </div>
+            </div>
+            <div class="contact-highlight">
+              <span class="contact-highlight-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <div>
+                <strong>Zero Migration Hassle</strong>
+                <p style="font-size:0.86rem; color:var(--text-muted);">Guided onboarding support for existing batch lists and GSTIN setup.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-notice" role="note">
+            <strong>Static Demo Notice:</strong> This is a standalone static HTML demo. Submitting this form validates your inputs and previews the confirmation flow locally in your browser — it does <strong>not</strong> actually send, transmit, or store enquiries without a connected backend or third-party form service (such as Netlify Forms or an API endpoint).
+          </div>
+        </div>
+
+        <div class="card contact-form-card">
+          <div class="plan-chip-banner" id="selectedPlanBanner">
+            <span>Selected Plan: <strong id="selectedPlanText"></strong></span>
+            <button type="button" id="clearPlanBtn" class="btn btn-ghost btn-sm" style="padding:4px 8px;">Clear</button>
+          </div>
+
+          <form id="demoForm" novalidate>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="fullName" name="fullName" class="input" placeholder="e.g., Rajesh Sharma" required />
+                <span class="field-error" id="errFullName" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="pharmacyName">Pharmacy Name <span aria-hidden="true">*</span></label>
+                <input type="text" id="pharmacyName" name="pharmacyName" class="input" placeholder="e.g., Arogyam Medicals" required />
+                <span class="field-error" id="errPharmacyName" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="phoneNumber">Phone Number <span aria-hidden="true">*</span></label>
+                <input type="tel" id="phoneNumber" name="phoneNumber" class="input" placeholder="e.g., +91 98765 43210" required />
+                <span class="field-error" id="errPhoneNumber" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="emailAddress">Email Address <span aria-hidden="true">*</span></label>
+                <input type="email" id="emailAddress" name="emailAddress" class="input" placeholder="e.g., owner@arogyampharmacy.in" required />
+                <span class="field-error" id="errEmailAddress" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field full">
+                <label for="message">Message <span aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="4" class="textarea" placeholder="Tell us about your pharmacy counters, monthly billing volume, or branches..." required></textarea>
+                <span class="field-error" id="errMessage" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" style="width:100%;">Request Free Demo</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="form-thankyou" id="formThankYou" role="status" aria-live="polite">
+            <div class="thankyou-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.35rem; margin-bottom:8px;">Thank You, <span id="thankYouName">Partner</span>!</h3>
+            <p style="color:var(--text-secondary); margin-bottom:16px;" id="thankYouSummary"></p>
+            <div class="demo-notice" style="text-align:left; margin-bottom:18px;">
+              <strong>Reminder:</strong> Because this site runs entirely as a static demo without a backend or form service, your enquiry was validated locally and has <strong>not</strong> been transmitted or stored on any server.
+            </div>
+            <button type="button" id="resetDemoFormBtn" class="btn btn-secondary">Submit Another Demo Enquiry</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       Footer
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+              </svg>
+            </span>
+            <span>MediLedger</span>
+          </a>
+          <p class="footer-desc">
+            Every Bill. Every Strip. In Control. Modern pharmacy billing, batch inventory, and GST analytics software built for retail chemists and hospital pharmacies.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#live-billing">Billing Counter</a></li>
+            <li><a href="#stock-management">Stock Management</a></li>
+            <li><a href="#analytics">Business Analytics</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Features</h4>
+          <ul>
+            <li><a href="#features">Smart GST Billing</a></li>
+            <li><a href="#features">Batch Inventory Control</a></li>
+            <li><a href="#features">90-Day Expiry Alerts</a></li>
+            <li><a href="#features">Daily Sales Reports</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact (Placeholder)</h4>
+          <ul>
+            <li>Demo Support: +91 98000 00000</li>
+            <li>Email: hello@mediledger.example</li>
+            <li>Address: Indiranagar, Bengaluru 560038</li>
+            <li>Hours: Mon–Sat, 9:30 AM – 7:00 PM IST</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="copyrightYear">2026</span> MediLedger. All rights reserved. Sample demo data shown.</p>
+        <div class="footer-legal">
+          <button type="button" class="footer-link-btn" data-legal="privacy">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" data-legal="terms">Terms &amp; Conditions</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Legal Info Modal -->
+  <div class="modal-backdrop" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="legalModalTitle" style="font-size:1.25rem;">Policy</h3>
+        <button type="button" id="closeLegalModal" class="btn btn-ghost btn-sm" aria-label="Close modal">Close</button>
+      </div>
+      <div class="modal-body" id="legalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Login / Account Modal (Static Browser Demo Auth) -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-dialog" style="max-width:480px;">
+      <div class="modal-head">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span class="brand-mark" style="width:32px; height:32px; border-radius:9px;" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3z"/>
+            </svg>
+          </span>
+          <h3 id="authModalTitle" style="font-size:1.2rem;">Sign in to MediLedger</h3>
+        </div>
+        <button type="button" id="closeAuthModal" class="btn btn-ghost btn-sm" aria-label="Close login modal">Close</button>
+      </div>
+
+      <!-- Signed-out View: Sign In / Create Account Tabs -->
+      <div id="authFormsView">
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button type="button" role="tab" id="tabSignIn" class="auth-tab active" aria-selected="true" aria-controls="loginForm">Sign In</button>
+          <button type="button" role="tab" id="tabRegister" class="auth-tab" aria-selected="false" aria-controls="registerForm">Create Account</button>
+        </div>
+
+        <div id="authErrorBanner" class="auth-error-banner" role="alert" style="margin-bottom:14px;"></div>
+
+        <!-- Sign In Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-field">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="input" placeholder="e.g., owner@mediledger.demo" autocomplete="email" required />
+            <span class="field-error" id="errLoginEmail" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="loginPassword" class="input" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="password-toggle" data-toggle-pw="loginPassword" aria-pressed="false">Show</button>
+            </div>
+            <span class="field-error" id="errLoginPassword" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Counter</button>
+
+          <div class="quick-demo-box">
+            <div class="quick-demo-title">One-Click Demo Access</div>
+            <div class="quick-demo-btns">
+              <button type="button" class="btn btn-secondary btn-sm" data-demo-login="owner">
+                Owner Demo
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-demo-login="staff">
+                Pharmacist Demo
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" style="display:none;" novalidate>
+          <div class="form-field">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" class="input" placeholder="e.g., Dr. Kavita Rao" required />
+            <span class="field-error" id="errRegName" aria-live="polite"></span>
+          </div>
+
+          <div class="form-grid" style="gap:12px;">
+            <div class="form-field">
+              <label for="regPharmacy">Pharmacy Name</label>
+              <input type="text" id="regPharmacy" class="input" placeholder="e.g., Lifecare Chemists" required />
+              <span class="field-error" id="errRegPharmacy" aria-live="polite"></span>
+            </div>
+            <div class="form-field">
+              <label for="regRole">Role</label>
+              <select id="regRole" class="select">
+                <option value="Owner">Pharmacy Owner</option>
+                <option value="Pharmacist">Pharmacist</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="input" placeholder="e.g., kavita@lifecare.in" autocomplete="email" required />
+            <span class="field-error" id="errRegEmail" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="regPassword">Password (min 6 characters)</label>
+            <div class="password-wrap">
+              <input type="password" id="regPassword" class="input" placeholder="Create a password" autocomplete="new-password" required />
+              <button type="button" class="password-toggle" data-toggle-pw="regPassword" aria-pressed="false">Show</button>
+            </div>
+            <span class="field-error" id="errRegPassword" aria-live="polite"></span>
+          </div>
+
+          <div class="form-field">
+            <label for="regConfirmPassword">Confirm Password</label>
+            <input type="password" id="regConfirmPassword" class="input" placeholder="Re-enter password" autocomplete="new-password" required />
+            <span class="field-error" id="errRegConfirm" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;">Create Demo Account</button>
+        </form>
+
+        <div class="demo-notice" style="margin-top:16px;" role="note">
+          <strong>Client-Side Demo Auth:</strong> Accounts and login sessions are stored only in this browser's <code>localStorage</code> for static demonstration. Do not enter real passwords.
+        </div>
+      </div>
+
+      <!-- Signed-in View: Active Session Summary -->
+      <div id="authProfileView" style="display:none;">
+        <div class="auth-profile-card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span class="user-avatar" id="profileAvatar" style="width:40px; height:40px; font-size:0.95rem;">MN</span>
+              <div>
+                <div style="font-weight:700; font-size:1.05rem;" id="profileName">Dr. Meera Nair</div>
+                <div style="font-size:0.84rem; color:var(--text-muted);" id="profileEmail">owner@mediledger.demo</div>
+              </div>
+            </div>
+            <span class="badge badge-healthy" id="profileRole">Owner</span>
+          </div>
+          <div style="padding-top:10px; border-top:1px solid var(--border); font-size:0.88rem; color:var(--text-secondary);">
+            <div><strong>Pharmacy:</strong> <span id="profilePharmacy">Arogyam Pharmacy</span></div>
+            <div style="margin-top:4px;"><strong>Status:</strong> Active demo session saved in browser <code>localStorage</code>.</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" id="switchAccountBtn" class="btn btn-secondary">Switch Account</button>
+          <button type="button" id="logoutBtn" class="btn btn-primary" style="background:var(--danger); border-color:var(--danger);">Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Application JavaScript (Vanilla JS, Zero Dependencies)
+       ======================================================================== -->
+  <script>
+    (() => {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. Formatters & Date Helpers
+         ---------------------------------------------------------------------- */
+      const inrFormatter = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+
+      const inrCompactFormatter = new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        maximumFractionDigits: 0
+      });
+
+      function formatINR(amount, includeDecimals = true) {
+        return includeDecimals ? inrFormatter.format(amount) : inrCompactFormatter.format(amount);
+      }
+
+      // Compute realistic expiry dates relative to current date so 90-day alerts stay accurate
+      function addDaysToToday(days) {
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + days);
+        return d;
+      }
+
+      function formatDate(dateObj) {
+        return dateObj.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+
+      function daysUntil(dateObj) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const diffMs = dateObj.getTime() - today.getTime();
+        return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* ----------------------------------------------------------------------
+         2. Application State (Sample Indian Pharmacy Data)
+         ---------------------------------------------------------------------- */
+      const GST_RATE = 0.12; // 12% GST
+      const LOW_STOCK_THRESHOLD = 20;
+      const EXPIRY_SOON_DAYS = 90;
+
+      const state = {
+        invoiceCounter: 1042,
+        billingSearch: "",
+        stockSearch: "",
+        stockFilter: "all",
+        selectedPlan: "",
+        cart: [], // { medId, qty }
+        medicines: [
+          {
+            id: "med-1",
+            name: "Dolo 650mg Tablet",
+            composition: "Paracetamol 650mg (15s)",
+            batch: "DL2608A",
+            expiryDate: addDaysToToday(260),
+            qty: 145,
+            purchasePrice: 22.50,
+            sellingPrice: 33.75
+          },
+          {
+            id: "med-2",
+            name: "Augmentin 625 Duo",
+            composition: "Amoxycillin + Clavulanic Acid (10s)",
+            batch: "AG625K",
+            expiryDate: addDaysToToday(48), // Expiring soon (within 90 days)
+            qty: 64,
+            purchasePrice: 148.00,
+            sellingPrice: 201.50
+          },
+          {
+            id: "med-3",
+            name: "Pan-D Capsule SR",
+            composition: "Pantoprazole + Domperidone (15s)",
+            batch: "PD904M",
+            expiryDate: addDaysToToday(310),
+            qty: 16, // Low Stock (<= 20)
+            purchasePrice: 132.00,
+            sellingPrice: 199.00
+          },
+          {
+            id: "med-4",
+            name: "Azithral 500 Tablet",
+            composition: "Azithromycin 500mg (5s)",
+            batch: "AZ500P",
+            expiryDate: addDaysToToday(62), // Expiring soon (within 90 days)
+            qty: 42,
+            purchasePrice: 86.00,
+            sellingPrice: 119.50
+          },
+          {
+            id: "med-5",
+            name: "Glycomet-GP 1",
+            composition: "Glimepiride + Metformin (15s)",
+            batch: "GL109T",
+            expiryDate: addDaysToToday(410),
+            qty: 92,
+            purchasePrice: 98.00,
+            sellingPrice: 142.00
+          },
+          {
+            id: "med-6",
+            name: "Telma 40 Tablet",
+            composition: "Telmisartan 40mg (15s)",
+            batch: "TM402R",
+            expiryDate: addDaysToToday(355),
+            qty: 12, // Low Stock (<= 20)
+            purchasePrice: 154.00,
+            sellingPrice: 224.00
+          },
+          {
+            id: "med-7",
+            name: "Allegra 120mg Tablet",
+            composition: "Fexofenadine 120mg (10s)",
+            batch: "AL120B",
+            expiryDate: addDaysToToday(78), // Expiring soon (within 90 days)
+            qty: 38,
+            purchasePrice: 142.00,
+            sellingPrice: 198.00
+          },
+          {
+            id: "med-8",
+            name: "Shelcal 500 Tablet",
+            composition: "Calcium + Vitamin D3 (15s)",
+            batch: "SC508W",
+            expiryDate: addDaysToToday(500),
+            qty: 110,
+            purchasePrice: 92.00,
+            sellingPrice: 136.50
+          },
+          {
+            id: "med-9",
+            name: "Montair LC Tablet",
+            composition: "Montelukast + Levocetirizine (15s)",
+            batch: "ML311N",
+            expiryDate: addDaysToToday(215),
+            qty: 19, // Low Stock (<= 20)
+            purchasePrice: 165.00,
+            sellingPrice: 245.00
+          },
+          {
+            id: "med-10",
+            name: "Omez 20 Capsule",
+            composition: "Omeprazole 20mg (20s)",
+            batch: "OM204C",
+            expiryDate: addDaysToToday(295),
+            qty: 86,
+            purchasePrice: 44.00,
+            sellingPrice: 64.00
+          }
+        ],
+        dailySales: [
+          { day: "Thu", amount: 14850, isToday: false },
+          { day: "Fri", amount: 18240, isToday: false },
+          { day: "Sat", amount: 22690, isToday: false },
+          { day: "Sun", amount: 16420, isToday: false },
+          { day: "Mon", amount: 19780, isToday: false },
+          { day: "Tue", amount: 21350, isToday: false },
+          { day: "Wed", amount: 12460, isToday: true }
+        ],
+        todayBillsCount: 18,
+        recentTransactions: [
+          { invoice: "INV-2026-1041", customer: "Ananya Verma", mode: "UPI", total: 682.64 },
+          { invoice: "INV-2026-1040", customer: "Walk-in Customer", mode: "Cash", total: 318.08 },
+          { invoice: "INV-2026-1039", customer: "Dr. Kulkarni Clinic", mode: "Card", total: 1842.40 },
+          { invoice: "INV-2026-1038", customer: "Suresh Nair", mode: "UPI", total: 491.12 }
+        ]
+      };
+
+      /* ----------------------------------------------------------------------
+         3. Status & Stock Computation
+         ---------------------------------------------------------------------- */
+      function getMedicineStatus(med) {
+        const dLeft = daysUntil(med.expiryDate);
+        if (med.qty <= LOW_STOCK_THRESHOLD) {
+          return { key: "low", label: "Low Stock", badgeClass: "badge-low", daysLeft: dLeft };
+        }
+        if (dLeft <= EXPIRY_SOON_DAYS) {
+          return { key: "expiring", label: "Expiring Soon", badgeClass: "badge-expiring", daysLeft: dLeft };
+        }
+        return { key: "healthy", label: "Healthy", badgeClass: "badge-healthy", daysLeft: dLeft };
+      }
+
+      function getCartQty(medId) {
+        const found = state.cart.find((c) => c.medId === medId);
+        return found ? found.qty : 0;
+      }
+
+      function getCurrentInvoiceNumber() {
+        return `INV-2026-${state.invoiceCounter}`;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. Toast Notification System
+         ---------------------------------------------------------------------- */
+      const toastRegion = document.getElementById("toastRegion");
+
+      function showToast(title, message, variant = "success") {
+        const toast = document.createElement("div");
+        toast.className = `toast ${variant}`;
+        toast.innerHTML = `
+          <div style="color:${variant === "warning" ? "var(--warning)" : "var(--brand)"}; margin-top:2px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              ${variant === "warning"
+                ? '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+                : '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'}
+            </svg>
+          </div>
+          <div>
+            <div class="toast-title">${escapeHtml(title)}</div>
+            <div class="toast-msg">${escapeHtml(message)}</div>
+          </div>
+        `;
+        toastRegion.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          toast.style.transition = "opacity 200ms, transform 200ms";
+          setTimeout(() => toast.remove(), 220);
+        }, 3800);
+      }
+
+      /* ----------------------------------------------------------------------
+         5. DOM References
+         ---------------------------------------------------------------------- */
+      const billingSearchEl = document.getElementById("billingSearch");
+      const billingCatalogEl = document.getElementById("billingCatalog");
+      const catalogCountLabelEl = document.getElementById("catalogCountLabel");
+      const currentInvoiceNoEl = document.getElementById("currentInvoiceNo");
+      const customerNameInputEl = document.getElementById("customerNameInput");
+      const paymentModeSelectEl = document.getElementById("paymentModeSelect");
+      const billItemsContainerEl = document.getElementById("billItemsContainer");
+      const billItemCountEl = document.getElementById("billItemCount");
+      const billSubtotalEl = document.getElementById("billSubtotal");
+      const billGstEl = document.getElementById("billGst");
+      const billTotalEl = document.getElementById("billTotal");
+      const clearBillBtnEl = document.getElementById("clearBillBtn");
+      const generateBillBtnEl = document.getElementById("generateBillBtn");
+
+      const stockSearchEl = document.getElementById("stockSearch");
+      const stockTableBodyEl = document.getElementById("stockTableBody");
+      const filterPillButtons = document.querySelectorAll(".filter-pill");
+
+      /* ----------------------------------------------------------------------
+         6. Render Functions
+         ---------------------------------------------------------------------- */
+      function renderHeroPreview() {
+        const todayAmount = state.dailySales.find((d) => d.isToday)?.amount || 0;
+        const alertCount = state.medicines.filter((m) => getMedicineStatus(m).key !== "healthy").length;
+
+        document.getElementById("heroPreviewRevenue").textContent = formatINR(todayAmount, false);
+        document.getElementById("heroPreviewInvoice").textContent = getCurrentInvoiceNumber();
+        document.getElementById("heroPreviewAlerts").textContent = `${alertCount} SKUs`;
+
+        // Show top 3 priority medicines (low or expiring first)
+        const sorted = [...state.medicines].sort((a, b) => {
+          const order = { low: 0, expiring: 1, healthy: 2 };
+          return order[getMedicineStatus(a).key] - order[getMedicineStatus(b).key];
+        }).slice(0, 3);
+
+        document.getElementById("heroWatchlist").innerHTML = sorted.map((med) => {
+          const st = getMedicineStatus(med);
+          return `
+            <div class="preview-row">
+              <div>
+                <strong>${escapeHtml(med.name)}</strong>
+                <small>Batch ${escapeHtml(med.batch)} • Qty: ${med.qty} strips</small>
+              </div>
+              <span class="badge ${st.badgeClass}">
+                <span class="badge-dot" aria-hidden="true"></span>
+                ${escapeHtml(st.label)}
+              </span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderBillingCatalog() {
+        const q = state.billingSearch.trim().toLowerCase();
+        const filtered = state.medicines.filter((m) =>
+          m.name.toLowerCase().includes(q) || m.composition.toLowerCase().includes(q)
+        );
+
+        catalogCountLabelEl.textContent = `${filtered.length} ${filtered.length === 1 ? "medicine" : "medicines"}`;
+
+        if (filtered.length === 0) {
+          billingCatalogEl.innerHTML = `
+            <div style="grid-column:1 / -1; padding:28px; text-align:center; color:var(--text-muted); border:1px dashed var(--border-strong); border-radius:var(--radius-md);">
+              No medicines matched "<strong>${escapeHtml(state.billingSearch)}</strong>".
+            </div>
+          `;
+          return;
+        }
+
+        billingCatalogEl.innerHTML = filtered.map((med) => {
+          const inCart = getCartQty(med.id);
+          const remaining = med.qty - inCart;
+          const outOfStock = remaining <= 0;
+          const st = getMedicineStatus(med);
+
+          return `
+            <button type="button" class="med-tile" data-add-med="${med.id}" ${outOfStock ? "disabled" : ""} aria-label="Add ${escapeHtml(med.name)} to bill">
+              <div class="med-tile-top">
+                <div>
+                  <div class="med-tile-name">${escapeHtml(med.name)}</div>
+                  <div class="med-tile-meta">${escapeHtml(med.composition)}</div>
+                </div>
+                <span class="badge ${st.badgeClass}" style="font-size:0.7rem; padding:3px 8px;">
+                  ${med.qty} left
+                </span>
+              </div>
+              <div class="med-tile-bottom">
+                <span class="med-price mono">${formatINR(med.sellingPrice)}</span>
+                <span class="med-add-chip">${outOfStock ? (med.qty === 0 ? "Out of Stock" : "Max in Cart") : "+ Add to Bill"}</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      function renderBillCart() {
+        currentInvoiceNoEl.textContent = getCurrentInvoiceNumber();
+
+        if (state.cart.length === 0) {
+          billItemsContainerEl.innerHTML = `
+            <div class="bill-empty">
+              Click any medicine on the left to start building a GST-ready pharmacy invoice.
+            </div>
+          `;
+          billItemCountEl.textContent = "0";
+          billSubtotalEl.textContent = formatINR(0);
+          billGstEl.textContent = formatINR(0);
+          billTotalEl.textContent = formatINR(0);
+          clearBillBtnEl.disabled = true;
+          generateBillBtnEl.disabled = true;
+          return;
+        }
+
+        let totalStrips = 0;
+        let subtotal = 0;
+
+        billItemsContainerEl.innerHTML = state.cart.map((item) => {
+          const med = state.medicines.find((m) => m.id === item.medId);
+          if (!med) return "";
+          const lineTotal = med.sellingPrice * item.qty;
+          totalStrips += item.qty;
+          subtotal += lineTotal;
+
+          return `
+            <div class="bill-item">
+              <div>
+                <div class="bill-item-title">${escapeHtml(med.name)}</div>
+                <div class="bill-item-sub mono">${formatINR(med.sellingPrice)} / strip • Stock: ${med.qty}</div>
+              </div>
+              <div class="qty-stepper" aria-label="Quantity controls for ${escapeHtml(med.name)}">
+                <button type="button" data-dec-med="${med.id}" aria-label="Decrease quantity of ${escapeHtml(med.name)}">&minus;</button>
+                <span class="mono">${item.qty}</span>
+                <button type="button" data-inc-med="${med.id}" ${item.qty >= med.qty ? "disabled" : ""} aria-label="Increase quantity of ${escapeHtml(med.name)}">+</button>
+              </div>
+              <div class="bill-item-right">
+                <span class="bill-line-total mono">${formatINR(lineTotal)}</span>
+                <button type="button" class="remove-btn" data-remove-med="${med.id}" aria-label="Remove ${escapeHtml(med.name)} from bill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const gstAmount = subtotal * GST_RATE;
+        const grandTotal = subtotal + gstAmount;
+
+        billItemCountEl.textContent = String(totalStrips);
+        billSubtotalEl.textContent = formatINR(subtotal);
+        billGstEl.textContent = formatINR(gstAmount);
+        billTotalEl.textContent = formatINR(grandTotal);
+        clearBillBtnEl.disabled = false;
+        generateBillBtnEl.disabled = false;
+      }
+
+      function renderStockTable() {
+        const counts = { all: state.medicines.length, healthy: 0, expiring: 0, low: 0 };
+        state.medicines.forEach((m) => {
+          counts[getMedicineStatus(m).key] += 1;
+        });
+
+        document.getElementById("countAll").textContent = String(counts.all);
+        document.getElementById("countHealthy").textContent = String(counts.healthy);
+        document.getElementById("countExpiring").textContent = String(counts.expiring);
+        document.getElementById("countLow").textContent = String(counts.low);
+
+        const q = state.stockSearch.trim().toLowerCase();
+        const filtered = state.medicines.filter((med) => {
+          const st = getMedicineStatus(med);
+          const matchesFilter = state.stockFilter === "all" || st.key === state.stockFilter;
+          const matchesQuery =
+            med.name.toLowerCase().includes(q) ||
+            med.batch.toLowerCase().includes(q) ||
+            med.composition.toLowerCase().includes(q);
+          return matchesFilter && matchesQuery;
+        });
+
+        if (filtered.length === 0) {
+          stockTableBodyEl.innerHTML = `
+            <tr>
+              <td colspan="8" style="text-align:center; padding:30px; color:var(--text-muted);">
+                No medicines match your current search or status filter.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        stockTableBodyEl.innerHTML = filtered.map((med) => {
+          const st = getMedicineStatus(med);
+          const expiryNote = st.daysLeft <= EXPIRY_SOON_DAYS
+            ? ` (${st.daysLeft}d left)`
+            : "";
+          return `
+            <tr>
+              <td>
+                <span class="med-cell-name">${escapeHtml(med.name)}</span>
+                <span class="med-cell-salt">${escapeHtml(med.composition)}</span>
+              </td>
+              <td class="mono">${escapeHtml(med.batch)}</td>
+              <td class="mono">${escapeHtml(formatDate(med.expiryDate))}<span style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(expiryNote)}</span></td>
+              <td class="mono"><strong>${med.qty}</strong> strips</td>
+              <td class="mono">${formatINR(med.purchasePrice)}</td>
+              <td class="mono">${formatINR(med.sellingPrice)}</td>
+              <td>
+                <span class="badge ${st.badgeClass}">
+                  <span class="badge-dot" aria-hidden="true"></span>
+                  ${escapeHtml(st.label)}
+                </span>
+              </td>
+              <td>
+                <button type="button" class="btn btn-secondary btn-sm" data-restock-med="${med.id}">
+                  Restock +50
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderAnalytics() {
+        const todayEntry = state.dailySales.find((d) => d.isToday);
+        const todaySales = todayEntry ? todayEntry.amount : 0;
+        const totalRevenue = state.dailySales.reduce((acc, d) => acc + d.amount, 0);
+        const totalMedicines = state.medicines.length;
+        const totalStrips = state.medicines.reduce((acc, m) => acc + m.qty, 0);
+        const lowStockCount = state.medicines.filter((m) => m.qty <= LOW_STOCK_THRESHOLD).length;
+        const expiringCount = state.medicines.filter((m) => daysUntil(m.expiryDate) <= EXPIRY_SOON_DAYS).length;
+
+        document.getElementById("kpiTodaySales").textContent = formatINR(todaySales, false);
+        document.getElementById("kpiTodayBills").textContent = `${state.todayBillsCount} invoices today`;
+        document.getElementById("kpiTotalRevenue").textContent = formatINR(totalRevenue, false);
+        document.getElementById("kpiTotalMedicines").textContent = `${totalMedicines} SKUs`;
+        document.getElementById("kpiTotalStrips").textContent = `${totalStrips.toLocaleString("en-IN")} strips in stock`;
+        document.getElementById("kpiLowStock").textContent = String(lowStockCount);
+        document.getElementById("kpiExpiringNote").textContent = `${expiringCount} batch${expiringCount === 1 ? "" : "es"} expiring within 90 days`;
+
+        // Render 7-Day Chart
+        const maxAmount = Math.max(...state.dailySales.map((d) => d.amount), 1);
+        document.getElementById("chartPeakLabel").textContent = `Peak: ${formatINR(maxAmount, false)}`;
+
+        document.getElementById("dailySalesChart").innerHTML = state.dailySales.map((entry) => {
+          const pct = Math.max(8, Math.round((entry.amount / maxAmount) * 100));
+          const shortK = `₹${(entry.amount / 1000).toFixed(1)}k`;
+          return `
+            <div class="bar-col ${entry.isToday ? "today" : ""}" title="${escapeHtml(entry.day)}: ${formatINR(entry.amount, false)}">
+              <span class="bar-val mono">${shortK}</span>
+              <div class="bar-track">
+                <div class="bar-fill" style="height:${pct}%;"></div>
+              </div>
+              <span class="bar-label">${escapeHtml(entry.isToday ? "Today" : entry.day)}</span>
+            </div>
+          `;
+        }).join("");
+
+        // Render Recent Transactions
+        document.getElementById("recentTransactionsBody").innerHTML = state.recentTransactions.slice(0, 6).map((tx) => `
+          <tr>
+            <td class="mono" style="font-weight:700; color:var(--brand);">${escapeHtml(tx.invoice)}</td>
+            <td>${escapeHtml(tx.customer)}</td>
+            <td><span class="badge badge-healthy" style="font-size:0.72rem;">${escapeHtml(tx.mode)}</span></td>
+            <td class="mono" style="font-weight:700;">${formatINR(tx.total)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function renderAll() {
+        renderHeroPreview();
+        renderBillingCatalog();
+        renderBillCart();
+        renderStockTable();
+        renderAnalytics();
+      }
+
+      /* ----------------------------------------------------------------------
+         7. Billing & Inventory Actions
+         ---------------------------------------------------------------------- */
+      function addToCart(medId) {
+        const med = state.medicines.find((m) => m.id === medId);
+        if (!med) return;
+
+        const existing = state.cart.find((c) => c.medId === medId);
+        const currentQty = existing ? existing.qty : 0;
+
+        if (currentQty + 1 > med.qty) {
+          showToast(
+            "Insufficient Stock",
+            `Only ${med.qty} strips of ${med.name} are available.`,
+            "warning"
+          );
+          return;
+        }
+
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          state.cart.push({ medId, qty: 1 });
+        }
+
+        renderBillingCatalog();
+        renderBillCart();
+      }
+
+      function updateCartQty(medId, delta) {
+        const item = state.cart.find((c) => c.medId === medId);
+        const med = state.medicines.find((m) => m.id === medId);
+        if (!item || !med) return;
+
+        const nextQty = item.qty + delta;
+        if (nextQty <= 0) {
+          state.cart = state.cart.filter((c) => c.medId !== medId);
+        } else if (nextQty > med.qty) {
+          showToast(
+            "Stock Limit Reached",
+            `Cannot bill more than ${med.qty} available strips of ${med.name}.`,
+            "warning"
+          );
+          return;
+        } else {
+          item.qty = nextQty;
+        }
+
+        renderBillingCatalog();
+        renderBillCart();
+      }
+
+      function removeFromCart(medId) {
+        state.cart = state.cart.filter((c) => c.medId !== medId);
+        renderBillingCatalog();
+        renderBillCart();
+      }
+
+      function generateBill() {
+        if (state.cart.length === 0) return;
+
+        // Validate available stock before finalizing
+        for (const item of state.cart) {
+          const med = state.medicines.find((m) => m.id === item.medId);
+          if (!med || item.qty > med.qty) {
+            showToast(
+              "Stock Validation Failed",
+              `Insufficient inventory for ${med ? med.name : "selected item"}.`,
+              "warning"
+            );
+            return;
+          }
+        }
+
+        let subtotal = 0;
+        for (const item of state.cart) {
+          const med = state.medicines.find((m) => m.id === item.medId);
+          subtotal += med.sellingPrice * item.qty;
+          med.qty -= item.qty;
+        }
+
+        const grandTotal = subtotal * (1 + GST_RATE);
+        const issuedInvoice = getCurrentInvoiceNumber();
+        const customerName = customerNameInputEl.value.trim() || "Walk-in Customer";
+        const paymentMode = paymentModeSelectEl.value || "UPI";
+
+        // Update analytics & transaction log
+        const todayBar = state.dailySales.find((d) => d.isToday);
+        if (todayBar) {
+          todayBar.amount += Math.round(grandTotal);
+        }
+        state.todayBillsCount += 1;
+        state.recentTransactions.unshift({
+          invoice: issuedInvoice,
+          customer: customerName,
+          mode: paymentMode,
+          total: grandTotal
+        });
+
+        // Increment invoice number & reset cart
+        state.invoiceCounter += 1;
+        state.cart = [];
+        customerNameInputEl.value = "";
+
+        renderAll();
+        showToast(
+          `Bill Generated (${issuedInvoice})`,
+          `Total ${formatINR(grandTotal)} (incl. 12% GST). Stock & analytics updated.`
+        );
+      }
+
+      function restockMedicine(medId) {
+        const med = state.medicines.find((m) => m.id === medId);
+        if (!med) return;
+        med.qty += 50;
+        renderAll();
+        showToast(
+          "Batch Restocked (+50)",
+          `${med.name} now has ${med.qty} strips in stock.`
+        );
+      }
+
+      /* ----------------------------------------------------------------------
+         8. Event Listeners (Delegated & Direct)
+         ---------------------------------------------------------------------- */
+      billingSearchEl.addEventListener("input", (e) => {
+        state.billingSearch = e.target.value;
+        renderBillingCatalog();
+      });
+
+      billingCatalogEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-add-med]");
+        if (btn && !btn.disabled) {
+          addToCart(btn.getAttribute("data-add-med"));
+        }
+      });
+
+      billItemsContainerEl.addEventListener("click", (e) => {
+        const decBtn = e.target.closest("[data-dec-med]");
+        if (decBtn) {
+          updateCartQty(decBtn.getAttribute("data-dec-med"), -1);
+          return;
+        }
+        const incBtn = e.target.closest("[data-inc-med]");
+        if (incBtn) {
+          updateCartQty(incBtn.getAttribute("data-inc-med"), 1);
+          return;
+        }
+        const remBtn = e.target.closest("[data-remove-med]");
+        if (remBtn) {
+          removeFromCart(remBtn.getAttribute("data-remove-med"));
+        }
+      });
+
+      clearBillBtnEl.addEventListener("click", () => {
+        state.cart = [];
+        renderBillingCatalog();
+        renderBillCart();
+      });
+
+      generateBillBtnEl.addEventListener("click", generateBill);
+
+      stockSearchEl.addEventListener("input", (e) => {
+        state.stockSearch = e.target.value;
+        renderStockTable();
+      });
+
+      filterPillButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterPillButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.stockFilter = btn.getAttribute("data-filter") || "all";
+          renderStockTable();
+        });
+      });
+
+      stockTableBodyEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-restock-med]");
+        if (btn) {
+          restockMedicine(btn.getAttribute("data-restock-med"));
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         9. Pricing -> Contact Plan Selection
+         ---------------------------------------------------------------------- */
+      const selectedPlanBannerEl = document.getElementById("selectedPlanBanner");
+      const selectedPlanTextEl = document.getElementById("selectedPlanText");
+      const clearPlanBtnEl = document.getElementById("clearPlanBtn");
+
+      document.querySelectorAll(".select-plan-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedPlan = btn.getAttribute("data-plan") || "";
+          selectedPlanTextEl.textContent = state.selectedPlan;
+          selectedPlanBannerEl.classList.add("visible");
+
+          const msgBox = document.getElementById("message");
+          if (!msgBox.value.trim()) {
+            msgBox.value = `Interested in the ${state.selectedPlan} plan for our pharmacy.`;
+          }
+
+          document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => document.getElementById("fullName").focus(), 350);
+        });
+      });
+
+      clearPlanBtnEl.addEventListener("click", () => {
+        state.selectedPlan = "";
+        selectedPlanBannerEl.classList.remove("visible");
+      });
+
+      /* ----------------------------------------------------------------------
+         10. Contact & Demo Form Validation
+         ---------------------------------------------------------------------- */
+      const demoFormEl = document.getElementById("demoForm");
+      const formThankYouEl = document.getElementById("formThankYou");
+      const resetDemoFormBtnEl = document.getElementById("resetDemoFormBtn");
+
+      function setFieldError(errorId, message) {
+        document.getElementById(errorId).textContent = message;
+      }
+
+      demoFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const fullName = document.getElementById("fullName").value.trim();
+        const pharmacyName = document.getElementById("pharmacyName").value.trim();
+        const phone = document.getElementById("phoneNumber").value.trim();
+        const email = document.getElementById("emailAddress").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        let isValid = true;
+        setFieldError("errFullName", "");
+        setFieldError("errPharmacyName", "");
+        setFieldError("errPhoneNumber", "");
+        setFieldError("errEmailAddress", "");
+        setFieldError("errMessage", "");
+
+        if (fullName.length < 2) {
+          setFieldError("errFullName", "Please enter your full name.");
+          isValid = false;
+        }
+        if (pharmacyName.length < 2) {
+          setFieldError("errPharmacyName", "Please enter your pharmacy name.");
+          isValid = false;
+        }
+        const digitsOnly = phone.replace(/\D/g, "");
+        if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+          setFieldError("errPhoneNumber", "Enter a valid 10–15 digit phone number.");
+          isValid = false;
+        }
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          setFieldError("errEmailAddress", "Enter a valid email address.");
+          isValid = false;
+        }
+        if (message.length < 8) {
+          setFieldError("errMessage", "Please share a short message (at least 8 characters).");
+          isValid = false;
+        }
+
+        if (!isValid) {
+          showToast("Check Form Fields", "Please fix the highlighted fields before submitting.", "warning");
+          return;
+        }
+
+        const planNote = state.selectedPlan ? ` for the ${state.selectedPlan} plan` : "";
+        document.getElementById("thankYouName").textContent = fullName;
+        document.getElementById("thankYouSummary").textContent =
+          `Your demo enquiry for ${pharmacyName}${planNote} has been validated successfully in this static preview.`;
+
+        demoFormEl.style.display = "none";
+        selectedPlanBannerEl.classList.remove("visible");
+        formThankYouEl.classList.add("visible");
+
+        showToast("Demo Enquiry Validated", "Confirmation displayed (static demo mode — not sent).");
+      });
+
+      resetDemoFormBtnEl.addEventListener("click", () => {
+        demoFormEl.reset();
+        state.selectedPlan = "";
+        demoFormEl.style.display = "block";
+        formThankYouEl.classList.remove("visible");
+      });
+
+      /* ----------------------------------------------------------------------
+         11. Mobile Menu & Legal Policy Modals
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtnEl = document.getElementById("mobileMenuBtn");
+      const mobileDrawerEl = document.getElementById("mobileDrawer");
+
+      mobileMenuBtnEl.addEventListener("click", () => {
+        const isOpen = mobileDrawerEl.classList.toggle("open");
+        mobileMenuBtnEl.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawerEl.classList.remove("open");
+          mobileMenuBtnEl.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      const legalModalEl = document.getElementById("legalModal");
+      const legalModalTitleEl = document.getElementById("legalModalTitle");
+      const legalModalBodyEl = document.getElementById("legalModalBody");
+      const closeLegalModalEl = document.getElementById("closeLegalModal");
+
+      const legalContent = {
+        privacy: {
+          title: "Privacy Policy (Static Demo)",
+          html: `
+            <p><strong>1. Local Browser Execution:</strong> This MediLedger website operates strictly as a client-side static demonstration. No billing records, inventory edits, or contact form inputs are sent to any server.</p>
+            <p><strong>2. No Tracking or Data Storage:</strong> Sample pharmacy products, batch numbers, and transactions exist solely in browser memory and reset when you refresh the page.</p>
+            <p><strong>3. Production Integration:</strong> When deploying for live customer enquiries, connect the contact form to a secure backend or form service and update this policy with your business details.</p>
+          `
+        },
+        terms: {
+          title: "Terms & Conditions (Static Demo)",
+          html: `
+            <p><strong>1. Demonstration Purpose:</strong> All medicine names, batch numbers, prices, and analytics figures shown on this page are realistic sample placeholders for product demonstration.</p>
+            <p><strong>2. Tax &amp; Regulatory Compliance:</strong> While the demo computes 12% GST as an illustration, live pharmacies must verify HSN codes, GST slabs (0%, 5%, 12%, 18%), and Schedule H/H1 compliance with a qualified pharmacist and accountant.</p>
+            <p><strong>3. Availability:</strong> MediLedger commercial subscriptions (Starter, Professional, Enterprise) are subject to service agreements upon onboarding.</p>
+          `
+        }
+      };
+
+      document.querySelectorAll("[data-legal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-legal");
+          const item = legalContent[key];
+          if (!item) return;
+          legalModalTitleEl.textContent = item.title;
+          legalModalBodyEl.innerHTML = item.html;
+          legalModalEl.classList.add("open");
+          closeLegalModalEl.focus();
+        });
+      });
+
+      function closeModal() {
+        legalModalEl.classList.remove("open");
+      }
+
+      closeLegalModalEl.addEventListener("click", closeModal);
+      legalModalEl.addEventListener("click", (e) => {
+        if (e.target === legalModalEl) closeModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         12. Client-Side Demo Login & Account System
+         ---------------------------------------------------------------------- */
+      const STORAGE_USERS_KEY = "mediledger_demo_users_v1";
+      const STORAGE_SESSION_KEY = "mediledger_demo_session_v1";
+
+      const DEFAULT_DEMO_USERS = [
+        {
+          name: "Dr. Meera Nair",
+          pharmacy: "Arogyam Pharmacy",
+          role: "Owner",
+          email: "owner@mediledger.demo",
+          password: "Owner@123"
+        },
+        {
+          name: "Arjun Patel",
+          pharmacy: "Arogyam Pharmacy",
+          role: "Pharmacist",
+          email: "staff@mediledger.demo",
+          password: "Staff@123"
+        }
+      ];
+
+      function safeReadStorage(key) {
+        try {
+          const raw = window.localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          if (value === null) {
+            window.localStorage.removeItem(key);
+          } else {
+            window.localStorage.setItem(key, JSON.stringify(value));
+          }
+        } catch {
+          // Fallback silently to in-memory session when storage is blocked
+        }
+      }
+
+      function getRegisteredUsers() {
+        const stored = safeReadStorage(STORAGE_USERS_KEY);
+        if (Array.isArray(stored) && stored.length > 0) {
+          return stored;
+        }
+        safeWriteStorage(STORAGE_USERS_KEY, DEFAULT_DEMO_USERS);
+        return [...DEFAULT_DEMO_USERS];
+      }
+
+      function getInitials(name) {
+        const parts = String(name || "U").trim().split(/\s+/);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      let currentUser = safeReadStorage(STORAGE_SESSION_KEY);
+
+      const authModalEl = document.getElementById("authModal");
+      const authModalTitleEl = document.getElementById("authModalTitle");
+      const closeAuthModalEl = document.getElementById("closeAuthModal");
+      const navLoginBtnEl = document.getElementById("navLoginBtn");
+      const navUserPillEl = document.getElementById("navUserPill");
+      const mobileLoginBtnEl = document.getElementById("mobileLoginBtn");
+
+      const authFormsViewEl = document.getElementById("authFormsView");
+      const authProfileViewEl = document.getElementById("authProfileView");
+      const tabSignInEl = document.getElementById("tabSignIn");
+      const tabRegisterEl = document.getElementById("tabRegister");
+      const loginFormEl = document.getElementById("loginForm");
+      const registerFormEl = document.getElementById("registerForm");
+      const authErrorBannerEl = document.getElementById("authErrorBanner");
+
+      function showAuthError(msg) {
+        if (!msg) {
+          authErrorBannerEl.textContent = "";
+          authErrorBannerEl.classList.remove("visible");
+          return;
+        }
+        authErrorBannerEl.textContent = msg;
+        authErrorBannerEl.classList.add("visible");
+      }
+
+      function clearAuthErrors() {
+        showAuthError("");
+        ["errLoginEmail", "errLoginPassword", "errRegName", "errRegPharmacy", "errRegEmail", "errRegPassword", "errRegConfirm"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "";
+        });
+      }
+
+      function switchAuthTab(mode) {
+        clearAuthErrors();
+        const isSignIn = mode === "signin";
+        tabSignInEl.classList.toggle("active", isSignIn);
+        tabSignInEl.setAttribute("aria-selected", String(isSignIn));
+        tabRegisterEl.classList.toggle("active", !isSignIn);
+        tabRegisterEl.setAttribute("aria-selected", String(!isSignIn));
+        loginFormEl.style.display = isSignIn ? "grid" : "none";
+        registerFormEl.style.display = isSignIn ? "none" : "grid";
+        authModalTitleEl.textContent = isSignIn ? "Sign in to MediLedger" : "Create Demo Account";
+      }
+
+      function renderAuthUI() {
+        const heroOperatorEl = document.getElementById("heroPreviewOperator");
+        const invoiceOperatorEl = document.getElementById("invoiceDateDisplay");
+
+        if (currentUser) {
+          const initials = getInitials(currentUser.name);
+          navLoginBtnEl.style.display = "none";
+          navUserPillEl.style.display = "inline-flex";
+          document.getElementById("navUserAvatar").textContent = initials;
+          document.getElementById("navUserName").textContent = currentUser.name;
+          document.getElementById("navUserRole").textContent = currentUser.role;
+          mobileLoginBtnEl.textContent = `Account: ${currentUser.name} (${currentUser.role})`;
+
+          if (heroOperatorEl) {
+            heroOperatorEl.textContent = `${currentUser.pharmacy} • ${currentUser.name}`;
+          }
+          if (invoiceOperatorEl) {
+            invoiceOperatorEl.textContent = `Counter #1 • ${currentUser.name}`;
+          }
+
+          document.getElementById("profileAvatar").textContent = initials;
+          document.getElementById("profileName").textContent = currentUser.name;
+          document.getElementById("profileEmail").textContent = currentUser.email;
+          document.getElementById("profileRole").textContent = currentUser.role;
+          document.getElementById("profilePharmacy").textContent = currentUser.pharmacy;
+        } else {
+          navLoginBtnEl.style.display = "inline-flex";
+          navUserPillEl.style.display = "none";
+          mobileLoginBtnEl.textContent = "Login / Demo Account";
+
+          if (heroOperatorEl) {
+            heroOperatorEl.textContent = "MediLedger POS • Counter #1";
+          }
+          if (invoiceOperatorEl) {
+            invoiceOperatorEl.textContent = "Counter #1";
+          }
+        }
+      }
+
+      function openAuthModal(forceForms = false) {
+        clearAuthErrors();
+        if (currentUser && !forceForms) {
+          authFormsViewEl.style.display = "none";
+          authProfileViewEl.style.display = "block";
+          authModalTitleEl.textContent = "Active Demo Session";
+        } else {
+          authProfileViewEl.style.display = "none";
+          authFormsViewEl.style.display = "block";
+          switchAuthTab("signin");
+        }
+        authModalEl.classList.add("open");
+        closeAuthModalEl.focus();
+      }
+
+      function closeAuthModal() {
+        authModalEl.classList.remove("open");
+      }
+
+      function completeLogin(user) {
+        currentUser = {
+          name: user.name,
+          pharmacy: user.pharmacy,
+          role: user.role,
+          email: user.email
+        };
+        safeWriteStorage(STORAGE_SESSION_KEY, currentUser);
+        renderAuthUI();
+        closeAuthModal();
+        showToast("Signed In", `Welcome, ${currentUser.name} (${currentUser.role}).`);
+      }
+
+      navLoginBtnEl.addEventListener("click", () => openAuthModal(true));
+      navUserPillEl.addEventListener("click", () => openAuthModal(false));
+      mobileLoginBtnEl.addEventListener("click", () => openAuthModal(false));
+      closeAuthModalEl.addEventListener("click", closeAuthModal);
+
+      authModalEl.addEventListener("click", (e) => {
+        if (e.target === authModalEl) closeAuthModal();
+      });
+
+      tabSignInEl.addEventListener("click", () => switchAuthTab("signin"));
+      tabRegisterEl.addEventListener("click", () => switchAuthTab("register"));
+
+      // Password Show / Hide Toggle
+      document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById(btn.getAttribute("data-toggle-pw"));
+          if (!input) return;
+          const isHidden = input.type === "password";
+          input.type = isHidden ? "text" : "password";
+          btn.textContent = isHidden ? "Hide" : "Show";
+          btn.setAttribute("aria-pressed", String(isHidden));
+        });
+      });
+
+      // One-Click Demo Login Buttons
+      document.querySelectorAll("[data-demo-login]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-demo-login");
+          const users = getRegisteredUsers();
+          const demoUser = users.find((u) =>
+            key === "owner" ? u.email === "owner@mediledger.demo" : u.email === "staff@mediledger.demo"
+          ) || DEFAULT_DEMO_USERS[key === "owner" ? 0 : 1];
+
+          document.getElementById("loginEmail").value = demoUser.email;
+          document.getElementById("loginPassword").value = demoUser.password;
+          completeLogin(demoUser);
+        });
+      });
+
+      // Sign In Submit
+      loginFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAuthErrors();
+
+        const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+        const password = document.getElementById("loginPassword").value;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        let valid = true;
+        if (!emailPattern.test(email)) {
+          document.getElementById("errLoginEmail").textContent = "Enter a valid email address.";
+          valid = false;
+        }
+        if (password.length < 6) {
+          document.getElementById("errLoginPassword").textContent = "Password must be at least 6 characters.";
+          valid = false;
+        }
+        if (!valid) return;
+
+        const users = getRegisteredUsers();
+        const matched = users.find((u) => u.email.toLowerCase() === email && u.password === password);
+
+        if (!matched) {
+          showAuthError("Invalid email or password. Try the Owner Demo or Pharmacist Demo button below, or create a new demo account.");
+          return;
+        }
+
+        loginFormEl.reset();
+        completeLogin(matched);
+      });
+
+      // Create Demo Account Submit
+      registerFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        clearAuthErrors();
+
+        const name = document.getElementById("regName").value.trim();
+        const pharmacy = document.getElementById("regPharmacy").value.trim();
+        const role = document.getElementById("regRole").value || "Owner";
+        const email = document.getElementById("regEmail").value.trim().toLowerCase();
+        const password = document.getElementById("regPassword").value;
+        const confirmPw = document.getElementById("regConfirmPassword").value;
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        let valid = true;
+        if (name.length < 2) {
+          document.getElementById("errRegName").textContent = "Enter your full name.";
+          valid = false;
+        }
+        if (pharmacy.length < 2) {
+          document.getElementById("errRegPharmacy").textContent = "Enter your pharmacy name.";
+          valid = false;
+        }
+        if (!emailPattern.test(email)) {
+          document.getElementById("errRegEmail").textContent = "Enter a valid email address.";
+          valid = false;
+        }
+        if (password.length < 6) {
+          document.getElementById("errRegPassword").textContent = "Password must be at least 6 characters.";
+          valid = false;
+        }
+        if (confirmPw !== password) {
+          document.getElementById("errRegConfirm").textContent = "Passwords do not match.";
+          valid = false;
+        }
+        if (!valid) return;
+
+        const users = getRegisteredUsers();
+        if (users.some((u) => u.email.toLowerCase() === email)) {
+          showAuthError("An account with this email already exists in local demo storage. Please sign in instead.");
+          return;
+        }
+
+        const newUser = { name, pharmacy, role, email, password };
+        users.push(newUser);
+        safeWriteStorage(STORAGE_USERS_KEY, users);
+        registerFormEl.reset();
+        completeLogin(newUser);
+      });
+
+      document.getElementById("switchAccountBtn").addEventListener("click", () => {
+        openAuthModal(true);
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        const previousName = currentUser ? currentUser.name : "User";
+        currentUser = null;
+        safeWriteStorage(STORAGE_SESSION_KEY, null);
+        renderAuthUI();
+        closeAuthModal();
+        showToast("Signed Out", `Ended demo session for ${previousName}.`);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+          closeAuthModal();
+          mobileDrawerEl.classList.remove("open");
+          mobileMenuBtnEl.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         13. Initial Render
+         ---------------------------------------------------------------------- */
+      document.getElementById("copyrightYear").textContent = String(new Date().getFullYear());
+      renderAuthUI();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
